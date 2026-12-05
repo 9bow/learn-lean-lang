@@ -1,0 +1,21 @@
+{
+  "name": "learn-lean-lang",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "python3 scripts/examples.py && astro build",
+    "preview": "astro preview",
+    "check:lean": "python3 scripts/examples.py --verify"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.39.2",
+    "astro": "6.3.1",
+    "sharp": "0.34.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
+  }
+}
