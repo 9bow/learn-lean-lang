@@ -19,7 +19,7 @@
 
 ## 사이트 개발
 
-Node.js 22.12 이상, pnpm 10.11.0 및 Python 3가 필요합니다.
+Node.js 24 이상, pnpm 10.11.0 및 Python 3가 필요합니다.
 
 ```bash
 pnpm install --frozen-lockfile
