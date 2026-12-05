@@ -49,7 +49,14 @@ theorem selectedValue_isBounded (limit x : Nat) (xs : List Nat)
     (h : x ∈ selectAtMost limit xs) : x ≤ limit :=
   ((mem_selectAtMost limit x xs).mp h).2
 
-#print axioms mem_selectAtMost
+theorem selectAtMost_eq_filter (limit : Nat) (xs : List Nat) :
+    selectAtMost limit xs = xs.filter (fun n => decide (n ≤ limit)) := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih =>
+    by_cases h : x ≤ limit <;> simp [selectAtMost, List.filter_cons, h, ih]
+
+#print axioms selectAtMost_eq_filter
 ```
 
 ## 증명 읽기
@@ -60,7 +67,7 @@ theorem selectedValue_isBounded (limit x : Nat) (xs : List Nat)
 
 ## 어떤 성질이 빠져 있을까
 
-필요충분조건은 원소의 존재 여부를 양방향으로 규정합니다. 입력의 순서를 유지하거나 중복을 보존한다는 사실은 이 정리만으로 판단할 수 없습니다. 순서와 중복이 요구되면 표준 `List.filter`와의 결과 리스트 등식, 또는 순서와 출현 횟수에 관한 정리를 추가해야 합니다. 또한 파싱, 오류 처리, 배포 실행 환경과는 별도로 연결해야 합니다.
+필요충분조건은 원소의 존재 여부를 양방향으로 규정합니다. 입력의 순서를 유지하거나 중복을 보존한다는 사실은 이 정리만으로 판단할 수 없습니다. 이어지는 `selectAtMost_eq_filter`는 표준 `List.filter`와 출력 리스트가 정확히 같음을 보입니다. 따라서 `List.filter`가 남기는 순서와 각 유효 값의 반복을 그대로 얻습니다. 귀납 단계에서는 판정이 참인 경우 머리를 두 리스트에 모두 붙이고, 거짓인 경우 머리를 양쪽에서 모두 버립니다. 또한 파싱, 오류 처리, 배포 실행 환경과는 별도로 연결해야 합니다.
 
 ## 직접 해보기
 

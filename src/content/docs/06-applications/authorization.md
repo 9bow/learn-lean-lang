@@ -2,7 +2,7 @@
 title: 클라우드 접근 제어 · AWS Cedar
 description: 실행 가능한 Lean 명세, 차등 테스트와 금지 우선 정책을 살펴봅니다.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 ## 도입 맥락 · 인증된 주체에게 작업 권한이 있는가

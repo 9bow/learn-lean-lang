@@ -12,7 +12,7 @@
 3. 증명 작성하기 · 명제, 한정자, 등식, 전술, 귀납법
 4. mathlib과 수학 · 정리 검색, 실수 부등식, 유한 집합
 5. 과학·소프트웨어 검증 · 리스트 필터, 등가속도 모델, 실제 프로젝트
-6. 분야별 활용 사례 · 법률, 접근 제어, 명령어 검증, Rust, 경제학
+6. 분야별 활용 사례 · 법률, 접근 제어, 명령어 검증, Rust, 경제학과 가치 판단·절차를 모델링하는 세 가지 실습
 7. 참고 자료 · 치트시트, 종합 연습, 공식 문서
 
 기존 9bow 학습 시리즈의 한국어 Starlight 구성, 단계별 목차, 연습과 해설을 따릅니다. [learn-ontology](https://github.com/9bow/learn-ontology) · [learn-agent-harness](https://github.com/9bow/learn-agent-harness) · [learn-pytorch-tensor](https://github.com/9bow/learn-pytorch-tensor) · [learn-technical-analysis](https://github.com/9bow/learn-technical-analysis)
@@ -44,5 +44,5 @@ pnpm check:lean
 캐시를 사용할 수 없으면 필요한 모듈을 소스에서 빌드할 수 있습니다.
 
 ```bash
-lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert
+lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert +Mathlib.Data.Set.Basic
 ```

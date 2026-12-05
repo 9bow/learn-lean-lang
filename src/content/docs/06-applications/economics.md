@@ -2,7 +2,7 @@
 title: 경제학과 게임 이론 · MathEconLib
 description: 전략적 상호작용을 형식화하고 유한 게임에서 균형을 검증합니다.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 ## 연구 맥락 · 게임의 가정과 결과를 명시하기

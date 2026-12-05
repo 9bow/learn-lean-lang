@@ -2,7 +2,7 @@
 title: 시스템 소프트웨어 검증 · Aeneas
 description: Rust에서 Lean으로 변환한 모델과 독립적인 함수 명세를 검증하는 방법입니다.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 ## 도입 맥락 · Rust 함수의 동작을 명세하기

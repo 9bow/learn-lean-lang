@@ -2,7 +2,7 @@
 title: 프로세서 명령어와 바이너리 · LNSym
 description: Armv8 기계 상태의 형식 모델과 고정 폭 레지스터 검증을 살펴봅니다.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 ## 도입 맥락 · 바이너리의 동작을 검증하기

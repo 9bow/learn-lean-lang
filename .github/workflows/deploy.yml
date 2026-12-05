@@ -24,8 +24,8 @@ jobs:
           use-mathlib-cache: false
       - name: Prepare mathlib modules
         run: |
-          lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Finset.Insert ||
-            lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert
+          lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Finset.Insert Mathlib.Data.Set.Basic ||
+            lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert +Mathlib.Data.Set.Basic
       - run: python3 scripts/examples.py --verify
   build:
     runs-on: ubuntu-latest

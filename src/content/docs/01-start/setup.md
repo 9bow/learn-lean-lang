@@ -31,11 +31,15 @@ lean --version
 이 저장소는 `lakefile.toml`과 `lake-manifest.json`으로 의존성을 고정합니다. 아래 명령을 저장소 루트에서 실행하세요. 다운로드에는 시간이 걸릴 수 있습니다.
 
 ```bash
-lake exe cache get
+lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Finset.Insert Mathlib.Data.Set.Basic
 lake env lean mathlib-search.lean
 ```
 
-ZIP의 `mathlib-search.lean` 대신 원하는 mathlib 장의 예제를 같은 폴더에 저장해 검사할 수도 있습니다. 일반 `lean` 명령으로 mathlib을 찾을 수 없다면 `lake env lean`으로 패키지 탐색 경로를 구성했는지 확인하세요. 예제 하나를 검사할 때는 전체 소스 빌드 대신 사전 빌드 캐시를 내려받을 수 있습니다.
+ZIP의 `mathlib-search.lean` 대신 원하는 mathlib 장의 예제를 같은 폴더에 저장해 검사할 수도 있습니다. 일반 `lean` 명령으로 mathlib을 찾을 수 없다면 `lake env lean`으로 패키지 탐색 경로를 구성했는지 확인하세요. 위 명령은 수업에 필요한 모듈의 사전 빌드 캐시를 가져옵니다. 이 버전의 캐시를 받을 수 없다면 아래 명령으로 같은 모듈을 소스에서 빌드한 다음 다시 검사하세요.
+
+```bash
+lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert +Mathlib.Data.Set.Basic
+```
 
 ## 오류 해결
 

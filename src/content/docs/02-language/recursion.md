@@ -34,7 +34,6 @@ def exampleTree : SampleTree :=
 종료할 수 없는 재귀를 일반 정의로 허용하면, 임의의 명제를 돌려주는 무한 재귀를 증명 항처럼 사용할 수 있게 됩니다. Lean은 논리에서 계산하는 일반 재귀 정의가 종료함을 확인합니다. 구조적으로 작아지지 않으면 `termination_by`로 측도를 주고 `decreasing_by`로 감소를 증명할 수 있습니다.
 
 ```lean title="termination.lean"
-
 def skipDown (n : Nat) : Nat :=
   if n < 2 then
     0
