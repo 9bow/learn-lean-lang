@@ -17,14 +17,14 @@ sidebar:
 
 ## 이 사이트의 예제 실행
 
+[공개 실습 ZIP](../../examples/lean-examples.zip)을 내려받아 압축을 풀고, 생성된 폴더를 VS Code에서 엽니다. ZIP에는 `.lean` 예제와 버전을 고정하는 Lake 설정이 들어 있습니다. 저장소 접근 권한이 있다면 Git으로 내려받아도 됩니다.
+
 ```bash
-git clone https://github.com/9bow/learn-lean-lang.git
-cd learn-lean-lang
 elan toolchain install leanprover/lean4:v4.19.0
 lean --version
 ```
 
-프로젝트 디렉터리를 VS Code로 열고 `First.lean`을 만든 뒤 [첫 예제](../first-proof/)를 붙여 넣습니다. `lean First.lean`으로 같은 파일을 터미널에서도 검사할 수 있습니다. 오류 없이 끝나고 출력이 없다면 정리 선언이 받아들여진 것입니다. `#check`와 `#eval`을 넣으면 메시지가 출력됩니다.
+압축을 푼 폴더에서 `first-proof.lean`을 엽니다. `lean first-proof.lean`으로 같은 파일을 터미널에서도 검사할 수 있습니다. 오류 없이 끝나고 출력이 없다면 정리 선언이 받아들여진 것입니다. `#check`와 `#eval`을 넣으면 메시지가 출력됩니다.
 
 ## mathlib을 쓰는 장 준비하기
 
@@ -32,10 +32,10 @@ lean --version
 
 ```bash
 lake exe cache get
-lake env lean MyMathExample.lean
+lake env lean mathlib-search.lean
 ```
 
-두 번째 줄을 실행하기 전에 mathlib 장의 예제를 `MyMathExample.lean`으로 저장합니다. 일반 `lean` 명령으로 mathlib을 찾을 수 없다면 `lake env lean`으로 패키지 탐색 경로를 구성했는지 확인하세요. 예제 하나를 검사할 때는 전체 소스 빌드 대신 사전 빌드 캐시를 내려받을 수 있습니다.
+ZIP의 `mathlib-search.lean` 대신 원하는 mathlib 장의 예제를 같은 폴더에 저장해 검사할 수도 있습니다. 일반 `lean` 명령으로 mathlib을 찾을 수 없다면 `lake env lean`으로 패키지 탐색 경로를 구성했는지 확인하세요. 예제 하나를 검사할 때는 전체 소스 빌드 대신 사전 빌드 캐시를 내려받을 수 있습니다.
 
 ## 오류 해결
 

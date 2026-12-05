@@ -14,7 +14,7 @@ sidebar:
 | 주택 관련 이자 공제 | 공제 원칙과 예외, 채무의 분류, 시점별 규칙의 우선순위를 코드에 표기 | 주택 해당 여부와 ‘상당한 개량’ 등 문언의 의미, 추가 규정과 실제 증거의 적용 |
 | O-1A 이민 분류 | 제출한 자료가 정형화된 기준의 일부를 충족하는지 표현하고, 충족 증거를 다음 단계로 전달 | 증거 전체의 실질적 평가와 최종 판단 |
 
-`IRC163h.lean`의 `IsSubstantialImprovement`는 명제의 이름을 선언합니다. 프로젝트가 이 이름으로 표현한 법적 판단의 기준은 코드만으로 도출되지 않습니다. 모델의 결과 타입인 `FormalisationBoundary`는 계산으로 결론을 낼 수 있는 결과와 사람이 판단할 지점을 구별합니다. 정리 `no_mixed_outcomes`는 세법 사례 평가 함수가 어떤 형태의 결과를 반환하는지를 말합니다. 이는 결정 코드에 관한 정리이므로 모델의 조문 매핑은 별도로 원문과 대조해야 합니다. [세법 사례 소스](https://github.com/edu-ap/legal-lean/blob/main/LegalLean/CaseStudies/IRC163h.lean) · [조문 원문](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section163&num=0&edition=prelim)
+`IRC163h.lean`의 `IsSubstantialImprovement`는 명제의 이름을 선언합니다. 프로젝트가 이 이름으로 표현한 법적 판단의 기준은 코드만으로 도출되지 않습니다. 모델의 결과 타입인 `FormalisationBoundary`는 계산으로 결론을 낼 수 있는 결과와 사람이 판단할 지점을 구별합니다. 정리 `no_mixed_outcomes`는 세법 사례 평가 함수가 어떤 형태의 결과를 반환하는지를 말합니다. 이는 결정 코드에 관한 정리이므로 모델의 조문 매핑은 별도로 원문과 대조해야 합니다. [세법 사례 소스](https://github.com/edu-ap/legal-lean/blob/main/LegalLean/CaseStudies/IRC163h.lean) · [미국 연방법전 2024년 편찬본](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec163.htm)
 
 ## 실행 실습 · 가상의 수수료 면제 지침
 

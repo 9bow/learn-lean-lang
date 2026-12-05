@@ -53,6 +53,8 @@ def main():
     if failures:
         raise SystemExit(f"{len(failures)} of {len(examples)} Lean examples failed")
     with ZipFile(OUTPUT / "lean-examples.zip", "w", compression=ZIP_DEFLATED) as archive:
+        for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+            archive.write(ROOT / name, name)
         for name, code in examples.items():
             archive.writestr(name, code)
     action = "Verified" if args.verify else "Exported"

@@ -22,7 +22,7 @@ sidebar:
 
 ## 실습 파일 모음
 
-각 코드 블록을 독립적인 Lean 파일로 내려받을 수 있습니다. `import Mathlib` 계열의 선언이 있는 파일은 [로컬 실습 환경](../../01-start/setup/)에서 실행하세요. [전체 Lean 실습 파일 ZIP](../../examples/lean-examples.zip)
+전체 압축 파일에는 독립적인 Lean 예제 29개와 버전을 고정하는 Lake 설정이 들어 있습니다. `import Mathlib` 계열의 선언이 있는 파일은 [로컬 실습 환경](../../01-start/setup/)에서 실행하세요. [전체 Lean 실습 파일 ZIP](../../examples/lean-examples.zip)
 
 ## 짧은 용어 사전
 
