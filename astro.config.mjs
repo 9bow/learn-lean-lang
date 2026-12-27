@@ -9,6 +9,7 @@ export default defineConfig({
     starlight({
       title: 'learn-lean-lang',
       description: '프로그래머를 위한 한국어 Lean 4 안내서. 첫 증명부터 수학·과학 모델과 프로그램의 검증까지.',
+      disable404Route: true,
       defaultLocale: 'root',
       locales: { root: { label: '한국어', lang: 'ko' } },
       favicon: '/lean-icon.svg',
