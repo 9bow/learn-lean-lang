@@ -22,6 +22,7 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+          use-github-cache: false
       - name: Prepare mathlib modules
         run: |
           lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Finset.Insert Mathlib.Data.Set.Basic ||
@@ -31,7 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
+      - name: Install pnpm
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/pnpm" --ignore-scripts --no-audit --no-fund "$(node -p "require('./package.json').packageManager")"
+          echo "$RUNNER_TEMP/pnpm/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-node@v7
         with:
           node-version: 24
