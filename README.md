@@ -47,3 +47,7 @@ pnpm check:lean
 ```bash
 lake build $(grep -h '^import Mathlib' public/examples/*.lean | cut -d' ' -f2 | sort -u | sed 's/^/+/')
 ```
+
+## 라이선스
+
+이 저장소의 문서와 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 인용하거나 링크한 외부 자료의 권리는 각 저작권자에게 있습니다.
