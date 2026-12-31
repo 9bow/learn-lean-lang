@@ -53,10 +53,28 @@ theorem nextCount_positive (n : Nat) : 0 < nextCount n :=
 | --- | --- | --- |
 | 내가 작성 중인 증명 | 편집기 오류와 경고, `lake build` | 타입 오류, 남은 목표 |
 | 팀에서 병합할 정리 | `#print axioms`에 표준 공리 세 개만 있는지 확인 | 남은 `sorry`, 추가 공리, 네이티브 계산 |
-| 프로젝트 전체 재검사 | `lake check`, 여러 커널로 확인하려면 `lake check --paranoid` | 커널을 거치지 않은 선언, 한 커널의 구현 오류 |
+| 프로젝트 전체 재검사 | `lake check`, 여러 커널로 확인하려면 `lake check --paranoid` | 커널을 거치지 않은 선언, 표준 공리 외의 공리, 한 커널의 구현 오류(`--paranoid`) |
 | 신뢰하지 않는 제출물 | 직접 쓴 문제 파일과 제출 파일을 `lake comparator --paranoid`로 비교 | 위 항목과 정리 문장 바꿔치기 |
 
-`lake comparator`는 `sorry`로 비워 둔 **문제 모듈**과 제출된 **풀이 모듈**을 비교합니다. 정리의 문장과 그 안에서 쓰인 정의가 같은지, 허용한 공리만 썼는지, 커널이 증명을 받아들이는지 확인합니다. `lake check`와 `lake comparator`는 Lean 4.35부터 Lake에 포함되었으며, 격리 도구 `bubblewrap`이 필요해 Linux에서 실행합니다. macOS와 Windows에서는 Linux CI나 WSL을 이용하세요. 어떤 도구를 쓰더라도 문제 모듈의 명제가 원래 의도와 맞는지는 사람이 판단합니다. [Lean 증명 검증 안내](https://lean-lang.org/doc/reference/4.37.1/ValidatingProofs/)
+`lake comparator`는 `sorry`로 비워 둔 **문제 모듈**과 제출된 **풀이 모듈**을 비교합니다. 정리의 문장과 그 안에서 쓰인 정의가 같은지, 허용한 공리만 썼는지, 커널이 증명을 받아들이는지 확인합니다. `lake check`와 `lake comparator`는 Lean 4.35부터 Lake에 포함되었으며, 격리 도구 `bubblewrap`이 필요해 Linux에서 실행합니다. macOS와 Windows에서는 Linux CI나 WSL을 이용하세요. 비교할 모듈과 정리, 허용할 공리는 문제 출제자가 `comparator.json`에 적습니다.
+
+```json
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["add_assoc"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
+```
+
+`lake comparator`의 결론은 다음 조건을 지킬 때만 유효합니다.
+
+- 문제 모듈이 가져오는 모든 모듈, Lake 설정 파일, `lake-manifest.json`과 의존성을 신뢰할 수 있어야 합니다. 제출자에게서 이 파일들을 받지 않습니다.
+- 기존 `.lake` 폴더가 없는 깨끗한 상태에서 시작하고, 관리자 권한이 없는 사용자로 실행합니다.
+
+`lake check`는 기본 빌드 대상만 검사하며 `lake-manifest.json`이 있어야 합니다. 비교할 문제가 없으므로 정리 문장이 바뀐 것은 찾지 못합니다. 4.37.1의 `--paranoid`는 기본 커널에 `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`을 더해 실행합니다. 4.38 시험판부터는 `lean4lean`과 `nanoda`가 배포판에서 빠집니다. GitHub Actions에서는 `lean-action`의 `lake-check: paranoid` 입력으로 실행할 수 있지만, GitHub 호스팅 러너는 `bubblewrap`에 필요한 사용자 네임스페이스를 제한하므로 먼저 허용해야 합니다. [lean-action 설정 안내](https://github.com/leanprover/lean-action#independent-kernel-checks-with-lake-check)
+
+어떤 도구를 쓰더라도 문제 모듈의 명제가 원래 의도와 맞는지는 사람이 판단합니다. [Lean 증명 검증 안내](https://lean-lang.org/doc/reference/4.37.1/ValidatingProofs/) · [4.37.1의 명령 도움말 소스](https://github.com/leanprover/lean4/blob/v4.37.1/src/lake/Lake/CLI/Help.lean)
 
 ## 직접 해보기
 

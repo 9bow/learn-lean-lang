@@ -7,7 +7,7 @@ sidebar:
 
 ## 도입 맥락 · Rust 함수의 동작을 명세하기
 
-Aeneas는 Rust 프로그램의 지원되는 일부를 Lean 등의 증명 환경으로 옮기는 공개 검증 도구입니다. Charon이 Rust를 LLBC 중간 표현으로 추출하면 Aeneas가 이를 함수형 Lean 코드로 변환합니다. 공개 튜토리얼에서 생성된 정의와 직접 작성하는 정리를 구분해 볼 수 있습니다. Rust의 소유권 규칙은 프로그램을 변환하는 데 활용되며, 원하는 결과를 내거나 특정 입력에서 실패하지 않는다는 성질은 명세와 정리로 작성합니다. [Aeneas 저장소](https://github.com/AeneasVerif/aeneas) · [Rust에서 첫 Lean 증명까지](https://github.com/AeneasVerif/aeneas/blob/main/documentation/getting-started.md)
+Aeneas는 Rust 프로그램의 지원되는 일부를 Lean 등의 증명 환경으로 옮기는 공개 검증 도구입니다. Charon이 Rust를 LLBC 중간 표현으로 추출하면 Aeneas가 이를 함수형 Lean 코드로 변환합니다. 공개 튜토리얼에서 생성된 정의와 직접 작성하는 정리를 구분해 볼 수 있습니다. Rust의 소유권 규칙은 프로그램을 변환하는 데 활용되며, 원하는 결과를 내거나 특정 입력에서 실패하지 않는다는 성질은 명세와 정리로 작성합니다. 현재 변환 대상은 안전한(safe) Rust의 일부입니다. `unsafe` 코드와 동시성은 아직 지원하지 않으며, 변환되지 않는 외부 함수는 Lean 모델을 직접 작성해야 합니다. [Aeneas 저장소](https://github.com/AeneasVerif/aeneas) · [Rust에서 첫 Lean 증명까지](https://github.com/AeneasVerif/aeneas/blob/main/documentation/getting-started.md)
 
 Aeneas 팀이 공개한 SymCrypt 검증 자료는 ML-KEM 구현에서 Rust를 옮긴 함수에 대해 오류 없이 결과를 내는 조건과 명세와의 관계를 정리하는 과정을 보여 줍니다. 구현의 반복문과 비트 패킹이 수학적 명세와 구조적으로 다를 수 있어, 중간 명세나 불변식을 만들어 연결합니다. 프로젝트에서 정리를 읽을 때는 변환한 함수 이름, 정상 반환 조건, 전제와 연결된 명세 식을 함께 확인하세요. [Aeneas의 SymCrypt 검증 안내](https://github.com/AeneasVerif/aeneas/blob/main/documentation/crypto-verification.md)
 

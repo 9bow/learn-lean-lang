@@ -9,7 +9,7 @@ sidebar:
 
 **LNSym**은 Lean으로 작성한 Armv8 AArch64 명령어 모델과 기호 실행 도구입니다. 포인터와 레지스터, 메모리, 프로그램 카운터, 실행 오류 등 기계 상태를 표현하고, 명령어를 해독한 뒤 상태가 어떻게 바뀌는지 정의합니다. 명령어의 모델을 구현할 때 AArch64 기기에서 테스트하는 공동 시뮬레이션 절차도 제공합니다. [LNSym 저장소](https://github.com/leanprover/LNSym) · [명령어 추가와 검증 절차](https://github.com/leanprover/LNSym/blob/main/doc/add_new_inst.md)
 
-`Proofs/Popcount32.lean`의 `popcount32_sym_meets_spec`은 32비트 값에서 1인 비트 수를 세는 실제 기계어 코드에 대한 정리입니다. 시작 주소, 적재된 프로그램, 스택 정렬, 초기 오류 상태를 전제로 27단계 실행 뒤의 상태를 다룹니다. 오류가 없고 `w0`이 명세 결과와 같으며, 지정된 레지스터와 스택 영역 밖은 변하지 않아야 합니다. 허용된 변경 범위를 명시하는 **프레임 조건** 덕분에 반환값뿐 아니라 다른 상태에 끼친 영향도 검토할 수 있습니다. 마지막 `#print axioms`는 사용한 증명의 신뢰 경계를 조사하는 출발점입니다. [Popcount32 정리와 공리 출력](https://github.com/leanprover/LNSym/blob/main/Proofs/Popcount32.lean)
+`Proofs/Popcount32.lean`의 `popcount32_sym_meets_spec`은 32비트 값에서 1인 비트 수를 세는 실제 기계어 코드에 대한 정리입니다. 시작 주소, 적재된 프로그램, 스택 정렬, 초기 오류 상태를 전제로 27단계 실행 뒤의 상태를 다룹니다. 오류가 없고 `w0`이 명세 결과와 같으며, 지정된 레지스터와 스택 영역 밖은 변하지 않아야 합니다. 허용된 변경 범위를 명시하는 **프레임 조건** 덕분에 반환값뿐 아니라 다른 상태에 끼친 영향도 검토할 수 있습니다. 마지막 `#print axioms` 출력에는 표준 공리 세 개와 함께 이름에 `_native.bv_decide`가 들어간 공리들이 있습니다. 따라서 이 정리는 커널만이 아니라 `bv_decide`가 실행한 컴파일된 코드도 신뢰합니다. [Popcount32 정리와 공리 출력](https://github.com/leanprover/LNSym/blob/main/Proofs/Popcount32.lean)
 
 ## 실행 실습 · 8비트 레지스터 덧셈
 

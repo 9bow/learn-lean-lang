@@ -11,7 +11,7 @@ Cedar는 Amazon Verified Permissions 등에 쓰이는 접근 제어 정책 언�
 
 ## 팀은 Lean을 어디에 사용했나
 
-AWS 개발팀은 정책 평가기와 검증기 등 구성 요소를 Lean 함수로 모델링하고, 이 함수에 대해 성질을 증명합니다. 예를 들어 요청과 데이터가 스키마 전제를 만족할 때 검증기가 허용한 정책의 평가 중 특정 유형의 오류가 생기지 않는다는 성질을 명세할 수 있습니다. 실행 가능한 모델과 Rust 구현에 동일한 정책·요청·데이터를 넣고 결과를 비교하는 차등 테스트로 두 구현 사이의 불일치를 찾습니다. Lean 모델의 정리와 차등 테스트는 서로 다른 질문에 답합니다. 하나는 명세의 보편적 성질이고, 다른 하나는 선택한 입력에서 구현이 명세와 일치하는지입니다. [AWS 개발 사례](https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/) · [Cedar 명세와 차등 테스트 코드](https://github.com/cedar-policy/cedar-spec)
+AWS 개발팀은 정책 평가기와 검증기 등 구성 요소를 Lean 함수로 모델링하고, 이 함수에 대해 성질을 증명합니다. 예를 들어 요청과 데이터가 스키마 전제를 만족할 때 검증기가 허용한 정책의 평가 중 타입 오류가 생기지 않는다는 성질을 증명합니다. 존재하지 않는 엔터티, 확장 함수, 산술 범위에 관한 오류는 이 보장에서 제외됩니다. 실행 가능한 모델과 Rust 구현에 동일한 정책·요청·데이터를 넣고 결과를 비교하는 차등 테스트로 두 구현 사이의 불일치를 찾습니다. Lean 모델의 정리와 차등 테스트는 서로 다른 질문에 답합니다. 하나는 명세의 보편적 성질이고, 다른 하나는 선택한 입력에서 구현이 명세와 일치하는지입니다. [AWS 개발 사례](https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/) · [Cedar 명세와 차등 테스트 코드](https://github.com/cedar-policy/cedar-spec) · [증명된 성질 목록](https://github.com/cedar-policy/cedar-spec/blob/main/cedar-lean/README.md)
 
 ## 실행 실습 · 문서 읽기 권한
 
