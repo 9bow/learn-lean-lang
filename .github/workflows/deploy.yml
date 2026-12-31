@@ -27,7 +27,9 @@ jobs:
         run: |
           python3 scripts/examples.py
           modules=$(grep -h '^import Mathlib' public/examples/*.lean | cut -d' ' -f2 | sort -u)
-          lake exe cache get $modules || lake build $(printf '+%s ' $modules)
+          # The cache client exits 0 when files are missing, so always let Lake build the rest.
+          lake exe cache get $modules || true
+          lake build $(printf '+%s ' $modules)
       - run: python3 scripts/examples.py --verify
   build:
     runs-on: ubuntu-latest
