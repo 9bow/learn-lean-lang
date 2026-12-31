@@ -12,10 +12,14 @@ sidebar:
 | 설치와 첫 실행 | [Lean 공식 설치 안내](https://lean-lang.org/install/), [Lean Web Editor](https://live.lean-lang.org/) |
 | 명제·정리·전술 학습 | [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/) |
 | Lean 언어로 프로그램 작성 | [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/) |
-| mathlib으로 수학 실습 | [Mathematics in Lean](https://avigad.github.io/mathematics_in_lean/), [Mathlib](https://mathlib.org/) |
+| mathlib으로 수학 실습 | [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/), [Mathlib](https://mathlib.org/) |
+| 명령형 프로그램 검증, `grind` 실습 | [Lean Tutorials](https://lean-lang.org/doc/tutorials/4.37.1/) |
+| 매크로와 전술 작성 | [Metaprogramming in Lean 4](https://leanprover-community.github.io/lean4-metaprogramming-book/) |
 | 정의와 보조 정리 검색 | [mathlib API 문서](https://leanprover-community.github.io/mathlib4_docs/), [Loogle](https://loogle.lean-lang.org/) |
 | 정확한 문법과 동작 확인 | [Lean Language Reference 4.37.1](https://lean-lang.org/doc/reference/4.37.1/), [Lean 4 소스](https://github.com/leanprover/lean4/tree/v4.37.1) |
 | 문제를 풀며 증명 연습 | [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/nng4) |
+| 질문하고 토론하기 | [Lean Zulip](https://leanprover.zulipchat.com/) |
+| 버전별 변경 사항 확인 | [Lean 릴리스 노트](https://lean-lang.org/doc/reference/4.37.1/releases/) |
 | 물리 모델이나 프로그램 검증 사례 | [Physlib](https://github.com/leanprover-community/physlib), [Cedar 명세](https://github.com/cedar-policy/cedar-spec) |
 
 온라인 교재와 검색 서비스가 사용하는 Lean과 mathlib 버전은 이 사이트와 다를 수 있습니다. 문서의 코드를 로컬에서 실행하기 전에 해당 자료가 지정한 툴체인과 `import`를 확인하세요.
@@ -36,6 +40,11 @@ sidebar:
 | 커널(kernel) | 핵심 언어의 선언과 증명 항을 검사하는 부분 |
 | 전술(tactic) | 현재 목표에서 증명 항을 만들거나 하위 목표를 생성하는 절차 |
 | 귀납 가정(induction hypothesis) | 더 작은 구조나 앞 단계에서 명제가 성립한다고 두는 가정 |
+| 타입 클래스(type class) | 타입마다 다른 구현을 등록하고 자동으로 찾는 인터페이스 |
+| 인덱스(index) | 귀납 타입에서 생성자마다 달라질 수 있는 타입 인자 |
+| 몫 타입(quotient type) | 동치 관계로 연결된 값을 같은 값으로 만든 타입 |
+| 불변식(invariant) | 단계나 반복을 거쳐도 유지되는 명제 |
+| 검증 조건(verification condition) | 프로그램의 정확성을 보이기 위해 생성된 증명 목표 |
 | 명세(specification) | 구현이나 모델이 만족해야 하는 성질의 기술 |
 
 관심 분야의 읽는 순서와 실습 방법은 [학습 경로](../../01-start/roadmap/)에서 확인하세요.

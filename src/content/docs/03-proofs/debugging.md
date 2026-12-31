@@ -2,7 +2,7 @@
 title: 막힌 증명 진단하기
 description: show, change, refine, simp only와 funext로 목표를 읽고 작은 근거를 연결합니다.
 sidebar:
-  order: 5
+  order: 8
 ---
 
 ## 목표의 모양을 먼저 확인하기

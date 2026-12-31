@@ -2,7 +2,7 @@
 title: 귀납법과 불변식
 description: 재귀 함수의 정의식에 맞춰 자연수와 리스트를 귀납합니다.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 ## 정의의 구조를 따라 증명하기
@@ -47,6 +47,8 @@ example (xs : List Nat) : countWith xs 0 = xs.length := by
 ```
 
 `induction xs generalizing acc`의 귀납 가정은 꼬리에 대해 **모든** 누적 값에 적용됩니다. 이 보조 정리가 표현하는 불변식은 “현재 누적값과 남은 길이의 합이 최종 결과”라는 관계입니다. 마지막 `simpa using`은 제출한 정리의 타입과 현재 목표를 단순화한 뒤 맞춥니다.
+
+함수가 두 칸씩 줄거나 조건에 따라 재귀 호출이 달라진다면 `fun_induction`이 편합니다. [읽기 좋은 증명 구성하기](../structured-proofs/)에서 사용합니다.
 
 ## 직접 해보기
 

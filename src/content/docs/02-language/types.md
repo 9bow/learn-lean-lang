@@ -59,4 +59,6 @@ example : 0 < sensorCount.val := sensorCount.property
 
 </details>
 
+생성자마다 달라지는 타입 인자는 [인덱스가 있는 귀납 타입](../indexed-families/)에서, 직접 만드는 인스턴스는 [타입 클래스](../type-classes/)에서 다룹니다.
+
 [Programming with Dependent Types](https://lean-lang.org/functional_programming_in_lean/Programming-with-Dependent-Types/)

@@ -49,7 +49,51 @@ sidebar:
 
 </details>
 
-## 5. 미니 프로젝트 · 좌표의 범위 표시
+## 5. 귀납의 대상 고르기
+
+명제 `Reach n`은 두 규칙으로 정의됩니다. `Reach 0`이 성립하고, `Reach n`이면 `Reach (n + 3)`도 성립합니다. `Reach n`이면 `n`이 3의 배수임을 증명하려고 할 때 숫자 `n`과 증거 `h : Reach n` 중 무엇에 대해 귀납해야 할까요?
+
+<details>
+<summary>정답 보기</summary>
+
+증거 `h`입니다. 숫자에 대해 귀납하면 `n`에서 `n + 1`로 넘어가야 하지만 규칙은 3씩 건너뜁니다. 증거에 대해 귀납하면 실제로 적용된 규칙마다 한 경우가 생기고, `jump`에서 `ih : n % 3 = 0`을 얻습니다. [귀납적으로 정의한 명제](../../03-proofs/inductive-predicates/)에서 더 연습할 수 있습니다.
+
+```lean title="review-rule-induction.lean"
+inductive Reach : Nat → Prop where
+  | start : Reach 0
+  | jump (n : Nat) (h : Reach n) : Reach (n + 3)
+
+theorem reach_multiple (n : Nat) (h : Reach n) : n % 3 = 0 := by
+  induction h with
+  | start => rfl
+  | jump n _ ih => omega
+```
+
+</details>
+
+## 6. 불변식 찾기
+
+`for x in xs do total := total + 2 * x`가 끝난 뒤 `total = 2 * xs.sum`임을 보이려고 합니다. 불변식으로 “`total`은 짝수다”를 쓰면 충분할까요?
+
+<details>
+<summary>정답 보기</summary>
+
+충분하지 않습니다. 이 문장은 반복마다 유지되지만 마지막에 원하는 등식을 주지 못합니다. 처리한 부분 `pref`에 대해 `total = 2 * pref.sum`이라고 적어야 합니다. 불변식은 유지될 만큼 정확하면서 결론을 끌어낼 만큼 강해야 합니다. [명령형 프로그램 검증](../../05-verification/imperative/)의 세 조건으로 확인하세요.
+
+</details>
+
+## 7. 공리 목록 읽기
+
+두 정리의 `#print axioms` 결과가 각각 `[propext, Classical.choice, Quot.sound]`와 `[propext, sorryAx]`입니다. 공리 수가 적은 둘째 정리를 더 신뢰할 수 있을까요?
+
+<details>
+<summary>정답 보기</summary>
+
+아닙니다. 첫째는 표준 공리만 사용했습니다. 둘째의 `sorryAx`는 자신이나 의존하는 정리에 빠진 증명이 있다는 뜻입니다. 개수가 아니라 어떤 공리인지 확인합니다. `_native`가 들어간 이름이 있다면 컴파일러의 계산 결과까지 신뢰한 증명입니다.
+
+</details>
+
+## 8. 미니 프로젝트 · 좌표의 범위 표시
 
 1. `lo`와 `hi` 사이의 출력을 만드는 `clampNat`을 작성합니다.
 2. `lo ≤ hi` 아래에서 결과의 상한과 하한을 증명합니다.

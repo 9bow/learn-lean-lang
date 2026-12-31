@@ -44,4 +44,4 @@ example (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
 
 </details>
 
-[Mathlib](https://mathlib.org/) · [Mathematics in Lean](https://avigad.github.io/mathematics_in_lean/)
+[Mathlib](https://mathlib.org/) · [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/)

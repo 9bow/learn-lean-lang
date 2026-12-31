@@ -53,4 +53,6 @@ example : (3 : Nat) ∈ ({1, 3, 7} : Finset Nat) := by decide
 
 </details>
 
-[Mathlib API 문서](https://leanprover-community.github.io/mathlib4_docs/) · [Mathematics in Lean](https://avigad.github.io/mathematics_in_lean/)
+다른 모양의 부등식과 등식은 [수식 계산 전술 고르기](../arithmetic/)에서 비교합니다.
+
+[Mathlib API 문서](https://leanprover-community.github.io/mathlib4_docs/) · [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/)

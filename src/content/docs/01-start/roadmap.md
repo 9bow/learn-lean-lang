@@ -11,9 +11,10 @@ sidebar:
 
 | 목표 | 읽는 순서 | 끝나면 할 수 있는 일 |
 | --- | --- | --- |
-| 첫 증명 | [첫 정리](../first-proof/) → [무엇을 검증하나](../verification/) → [명제와 증명 항](../../03-proofs/logic/) → [전술](../../03-proofs/tactics/) | 지역 가정과 목표를 읽고 타입이 맞는 증명 항을 제시합니다. |
-| 수학 정리 | [한정자와 등식](../../03-proofs/quantifiers/) → [귀납법](../../03-proofs/induction/) → [mathlib 검색](../../04-math/mathlib/) → [수의 타입과 대수 구조](../../04-math/numbers/) | 자연어 명제를 정식화하고, 가정과 타입이 맞는 보조 정리를 조합합니다. |
-| 프로그램 검증 | [타입과 값](../../02-language/types/) → [검사와 실패](../../02-language/decisions/) → [리스트 명세](../../05-verification/programs/) → [상태 불변식](../../05-verification/invariants/) | 실패를 타입에 표현하고, 개별 입력을 넘어 가능한 실행에 대한 정리를 작성합니다. |
+| 첫 증명 | [첫 정리](../first-proof/) → [무엇을 검증하나](../verification/) → [명제와 증명 항](../../03-proofs/logic/) → [전술](../../03-proofs/tactics/) → [읽기 좋은 증명](../../03-proofs/structured-proofs/) | 지역 가정과 목표를 읽고 타입이 맞는 증명 항을 제시합니다. |
+| 수학 정리 | [한정자와 등식](../../03-proofs/quantifiers/) → [귀납법](../../03-proofs/induction/) → [mathlib 검색](../../04-math/mathlib/) → [수의 타입과 대수 구조](../../04-math/numbers/) → [수식 계산 전술](../../04-math/arithmetic/) → [소수의 무한성](../../04-math/number-theory/) → [극한](../../04-math/limits/) | 자연어 명제를 정식화하고, 가정과 타입이 맞는 보조 정리를 조합해 귀납과 엡실론 논증을 완성합니다. |
+| Lean으로 프로그래밍 | [선언과 함수](../../02-language/syntax/) → [타입 클래스](../../02-language/type-classes/) → [do와 모나드](../../02-language/monads/) → [인덱스가 있는 타입](../../02-language/indexed-families/) → [실행 파일 만들기](../../02-language/projects/) | 법칙이 있는 인터페이스를 설계하고, 상태와 오류를 다루는 명령행 프로그램을 작성합니다. |
+| 프로그램 검증 | [타입과 값](../../02-language/types/) → [검사와 실패](../../02-language/decisions/) → [리스트 명세](../../05-verification/programs/) → [상태 불변식](../../05-verification/invariants/) → [명령형 프로그램](../../05-verification/imperative/) | 실패를 타입에 표현하고, 개별 입력을 넘어 가능한 실행에 대한 정리를 작성합니다. |
 | 과학 모델 | [실수 부등식](../../04-math/examples/) → [등가속도](../../05-verification/science/) → [단위와 오차](../../05-verification/measurement/) | 모델에서 유도한 성질, 측정 가정과 표현 범위를 설명합니다. |
 | 도입 사례 검토 | [검증 절차](../../05-verification/cases/) → [법률](../../06-applications/law/)과 관심 분야 → [분야 간 비교](../../06-applications/comparison/) | 실제 프로젝트의 검증 대상과 명세를 찾고 자체 문제에 맞는 접근법을 고릅니다. |
 

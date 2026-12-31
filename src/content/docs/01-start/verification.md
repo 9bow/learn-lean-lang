@@ -43,7 +43,7 @@ theorem nextCount_positive (n : Nat) : 0 < nextCount n :=
 
 `sorry`는 작성 중인 증명 자리를 채우며 일반적으로 경고와 함께 `sorryAx` 의존성을 남깁니다. 명세 실험에는 편리하지만 완료된 검증을 보고할 때는 제거합니다. 새 `axiom` 선언으로 증명해야 할 결론을 가정하면 검증의 범위가 달라집니다. 이 사이트는 예제를 검사할 때 경고를 오류로 취급합니다.
 
-자동화의 신뢰 경계도 확인해야 합니다. 예를 들어 일반적인 `decide`는 결정 절차의 결과를 커널 환원으로 확인할 수 있는 문제에 사용합니다. `native_decide`는 컴파일된 코드로 결정 절차를 실행하고 그 결과를 **새 공리로 추가**합니다. 따라서 컴파일러와 `@[implemented_by]`·`@[extern]` 대체 구현까지 신뢰 범위에 들어갑니다. Lean 4.37.1에서 `native_decide`를 그대로 쓰면 오류가 나며, `set_option trustEvalAsAxioms true in`으로 이 신뢰를 명시해야 합니다. 사용한 흔적은 `#print axioms`에 `이름._native.native_decide.ax_1` 형태로 남습니다. 이 동작은 버전에 따라 달라졌습니다. 4.28까지는 모든 사용이 `Lean.trustCompiler`라는 공통 공리로 표시되었고, 4.29부터 계산마다 별도 공리를 만듭니다. 오래된 자료를 읽을 때 유의하세요. [공리와 native_decide](https://lean-lang.org/doc/reference/4.37.1/Axioms/)
+자동화의 신뢰 경계도 확인해야 합니다. 예를 들어 일반적인 `decide`는 결정 절차의 결과를 커널 환원으로 확인할 수 있는 문제에 사용합니다. `native_decide`는 컴파일된 코드로 결정 절차를 실행하고 그 결과를 **새 공리로 추가**합니다. 따라서 컴파일러와 `@[implemented_by]`·`@[extern]` 대체 구현까지 신뢰 범위에 들어갑니다. 사용한 흔적은 `#print axioms`에 `이름._native.native_decide…` 형태로 남습니다. 이 동작은 버전에 따라 달라졌습니다. 4.28까지는 모든 사용이 `Lean.trustCompiler`라는 공통 공리로 표시되었고, 4.29부터 계산마다 별도 공리를 만듭니다. 4.38 시험판부터는 `set_option trustEvalAsAxioms true in`으로 신뢰를 명시하지 않으면 오류가 납니다. 공식 문서의 4.37.1 페이지가 이미 이 새 동작을 설명하지만, 실제 4.37.1에는 아직 이 옵션이 없습니다. [공리와 native_decide](https://lean-lang.org/doc/reference/4.37.1/Axioms/)
 
 ## 다른 사람이나 AI가 쓴 증명을 받을 때
 
@@ -56,7 +56,7 @@ theorem nextCount_positive (n : Nat) : 0 < nextCount n :=
 | 프로젝트 전체 재검사 | `lake check`, 여러 커널로 확인하려면 `lake check --paranoid` | 커널을 거치지 않은 선언, 한 커널의 구현 오류 |
 | 신뢰하지 않는 제출물 | 직접 쓴 문제 파일과 제출 파일을 `lake comparator --paranoid`로 비교 | 위 항목과 정리 문장 바꿔치기 |
 
-`lake comparator`는 `sorry`로 비워 둔 **문제 모듈**과 제출된 **풀이 모듈**을 비교합니다. 정리의 문장과 그 안에서 쓰인 정의가 같은지, 허용한 공리만 썼는지, 커널이 증명을 받아들이는지 확인합니다. 두 명령은 Lean 4.35부터 Lake에 포함되었습니다. 어떤 도구를 쓰더라도 문제 모듈의 명제가 원래 의도와 맞는지는 사람이 판단합니다. [Lean 증명 검증 안내](https://lean-lang.org/doc/reference/4.37.1/ValidatingProofs/)
+`lake comparator`는 `sorry`로 비워 둔 **문제 모듈**과 제출된 **풀이 모듈**을 비교합니다. 정리의 문장과 그 안에서 쓰인 정의가 같은지, 허용한 공리만 썼는지, 커널이 증명을 받아들이는지 확인합니다. `lake check`와 `lake comparator`는 Lean 4.35부터 Lake에 포함되었으며, 격리 도구 `bubblewrap`이 필요해 Linux에서 실행합니다. macOS와 Windows에서는 Linux CI나 WSL을 이용하세요. 어떤 도구를 쓰더라도 문제 모듈의 명제가 원래 의도와 맞는지는 사람이 판단합니다. [Lean 증명 검증 안내](https://lean-lang.org/doc/reference/4.37.1/ValidatingProofs/)
 
 ## 직접 해보기
 

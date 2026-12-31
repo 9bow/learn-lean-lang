@@ -26,7 +26,7 @@ theorem mem_selectAtMost (limit x : Nat) (xs : List Nat) :
   | nil => simp [selectAtMost]
   | cons y ys ih =>
     by_cases hy : y ≤ limit
-    · simp only [selectAtMost, if_pos hy, List.mem_cons, ih]
+    · simp only [selectAtMost, ite_eq_left hy, List.mem_cons, ih]
       constructor
       · intro h
         cases h with
@@ -36,7 +36,7 @@ theorem mem_selectAtMost (limit x : Nat) (xs : List Nat) :
         cases origin with
         | inl eq => exact Or.inl eq
         | inr rest => exact Or.inr ⟨rest, bound⟩
-    · simp only [selectAtMost, if_neg hy, List.mem_cons, ih]
+    · simp only [selectAtMost, ite_eq_right hy, List.mem_cons, ih]
       constructor
       · intro ⟨origin, bound⟩
         exact ⟨Or.inr origin, bound⟩
@@ -54,7 +54,7 @@ theorem selectAtMost_eq_filter (limit : Nat) (xs : List Nat) :
   induction xs with
   | nil => rfl
   | cons x rest ih =>
-    by_cases h : x ≤ limit <;> simp [selectAtMost, List.filter_cons, h, ih]
+    by_cases h : x ≤ limit <;> simp [selectAtMost, h, ih]
 
 #print axioms selectAtMost_eq_filter
 ```
@@ -79,5 +79,7 @@ theorem selectAtMost_eq_filter (limit : Nat) (xs : List Nat) :
 `((mem_selectAtMost limit x xs).mp h).1`을 사용합니다. `.mp`로 필요충분조건에서 순방향을 골라 논리곱을 얻고, `.1`로 첫 성분을 꺼냅니다.
 
 </details>
+
+`for`와 `let mut`로 작성한 함수는 [명령형 프로그램 검증](../imperative/)에서 다룹니다.
 
 [실습 파일 다운로드](../../examples/program-verification.lean) · [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/)

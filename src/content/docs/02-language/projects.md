@@ -1,8 +1,8 @@
 ---
 title: 모듈, 이름 공간, Lake 프로젝트
-description: 파일을 나누고 import와 namespace를 구분하며 빌드 가능한 패키지를 만듭니다.
+description: 파일을 나누고 import와 namespace를 구분하며 라이브러리와 실행 파일을 만듭니다.
 sidebar:
-  order: 5
+  order: 8
 ---
 
 ## 파일과 선언의 이름은 별개다
@@ -50,6 +50,62 @@ lake env lean SampleCheck.lean
 ```
 
 이제 `Consumer.lean`을 새로 만들어 `import SampleCheck`를 쓰면 라이브러리를 사용하는 쪽을 시험할 수 있습니다. `lake env lean Consumer.lean`은 Lake의 검색 경로를 사용합니다. 가져올 모듈에 해당하는 `.olean`이 없다면 먼저 `lake build`로 라이브러리를 빌드합니다.
+
+## 실행 파일 만들기
+
+템플릿 이름을 생략하고 `lake new greeter`를 실행하면 라이브러리와 실행 파일이 함께 있는 프로젝트가 만들어집니다. 실행 파일의 시작점은 최상위 `main`입니다. 명령행 인자를 받으려면 `List String → IO UInt32` 타입을 사용합니다. 돌려준 값이 프로세스의 종료 코드가 됩니다. `Main.lean`을 다음처럼 바꿔 보세요.
+
+```lean title="sum-arguments.lean"
+def parseAll (args : List String) : Except String (List Nat) :=
+  args.mapM fun text =>
+    match text.toNat? with
+    | some n => .ok n
+    | none => .error s!"자연수가 아닙니다: {text}"
+
+def main (args : List String) : IO UInt32 := do
+  match parseAll args with
+  | .ok numbers =>
+    IO.println s!"합계: {numbers.sum}"
+    return 0
+  | .error message =>
+    IO.eprintln message
+    return 1
+
+/--
+info: 합계: 12
+---
+info: 0
+-/
+#guard_msgs in
+#eval main ["3", "4", "5"]
+```
+
+`lake exe greeter 3 4 5`는 빌드한 뒤 프로그램을 실행해 `합계: 12`를 출력합니다. `3 x`를 넘기면 오류 메시지를 표준 오류로 보내고 종료 코드 1을 돌려줍니다. 실패할 수 있는 해석은 순수 함수 `parseAll`에, 출력은 `main`에 두었으므로 `parseAll`에 대한 정리를 따로 증명할 수 있습니다. 단일 파일은 `lean --run sum-arguments.lean 3 4 5`로도 실행합니다.
+
+## 공개할 선언 고르기 · module
+
+지금까지의 파일에서는 모든 선언이 가져오는 쪽에 보였습니다. 파일 첫 줄에 `module`을 적으면 선언이 **기본적으로 비공개**가 됩니다. 이 모듈 시스템은 Lean 4.27에서 정식 기능이 되었고, mathlib의 소스 파일도 이 형식을 씁니다. 아래는 여러 파일이 필요한 예시입니다.
+
+```text
+module
+
+public def total (xs : List Nat) : Nat := xs.foldl (· + ·) 0
+
+@[expose] public def double (n : Nat) : Nat := n + n
+
+def helper : Nat := 3
+
+public theorem total_nil : total [] = 0 := by rfl
+```
+
+| 표기 | 이 모듈을 가져온 `module` 파일에서 보이는 것 |
+| --- | --- |
+| 표시 없음 (`helper`) | 이름도 보이지 않습니다. |
+| `public def` (`total`) | 이름과 타입만 보입니다. `total [1] = 1`을 `rfl`로 증명할 수 없습니다. |
+| `@[expose] public def` (`double`) | 본문까지 보입니다. `double n = n + n`이 `rfl`로 증명됩니다. |
+| `public import` | 가져온 모듈을 다시 공개합니다. 그냥 `import`한 모듈은 내부에서만 씁니다. |
+
+본문을 숨기면 구현을 바꾸어도 가져오는 쪽을 다시 검사할 일이 줄고, 증명이 구현 세부에 의존하는 것도 막을 수 있습니다. 대신 필요한 성질을 `total_nil`처럼 공개 정리로 제공해야 합니다. 작은 실습에서는 `module` 없이 시작해도 충분합니다.
 
 ## 재현 가능한 환경
 

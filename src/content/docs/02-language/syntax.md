@@ -46,7 +46,7 @@ def latestValue (readings : List Reading) : Option Int :=
 
 ## 효과가 있는 계산
 
-`IO Unit`은 실행할 수 있는 효과의 타입입니다. `do`에서 효과를 순서대로 조합하고, `let x ← action`으로 효과가 돌려준 값을 사용합니다. 순수한 계산과 효과의 경계가 분리되어 있으면 계산 부분에 대한 정리를 쓰기 쉽습니다.
+`IO Unit`은 실행할 수 있는 효과의 타입입니다. `do`에서 효과를 순서대로 조합하고, `let x ← action`으로 효과가 돌려준 값을 사용합니다. 순수한 계산과 효과의 경계가 분리되어 있으면 계산 부분에 대한 정리를 쓰기 쉽습니다. `do`로 오류와 상태, 반복문을 다루는 방법은 [모나드와 가변 변수](../monads/)에서 이어집니다.
 
 ```lean title="io-action.lean"
 def calibrationLabel (n : Nat) : String :=
