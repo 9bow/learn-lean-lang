@@ -10,7 +10,7 @@ sidebar:
 모든 실수 `x, y`에 대해 `2*x*y ≤ x^2+y^2`를 증명합니다. 먼저 `(x-y)^2`를 전개하고, 그 결과가 음이 아니라는 사실을 부등식으로 옮깁니다. `ring`은 다항식 등식을 정규화합니다. `linarith`는 비교식들의 선형 결합을 통해 모순을 찾고 증명을 구성합니다. 아래에서는 다항식에 대한 비음수성이 별도로 주어집니다.
 
 ```lean title="real-inequality.lean"
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

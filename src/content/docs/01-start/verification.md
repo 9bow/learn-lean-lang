@@ -43,7 +43,20 @@ theorem nextCount_positive (n : Nat) : 0 < nextCount n :=
 
 `sorry`는 작성 중인 증명 자리를 채우며 일반적으로 경고와 함께 `sorryAx` 의존성을 남깁니다. 명세 실험에는 편리하지만 완료된 검증을 보고할 때는 제거합니다. 새 `axiom` 선언으로 증명해야 할 결론을 가정하면 검증의 범위가 달라집니다. 이 사이트는 예제를 검사할 때 경고를 오류로 취급합니다.
 
-자동화의 신뢰 경계도 확인해야 합니다. 예를 들어 일반적인 `decide`는 결정 절차의 결과를 커널 환원으로 확인할 수 있는 문제에 사용합니다. `native_decide`는 컴파일된 코드로 결정 절차를 실행합니다. Lean 4.19.0의 `native_decide`는 `Lean.ofReduceBool`을 사용하므로 컴파일러에서 계산한 결과까지 신뢰 범위에 들어갑니다. `#print axioms`로 실제 의존성을 확인하고, 다른 Lean 버전에서 같은 이름으로 제공되는 전술은 그 버전의 문서를 확인하세요. [Lean 4.19.0 구현](https://github.com/leanprover/lean4/blob/v4.19.0/src/Lean/Elab/Tactic/ElabTerm.lean)
+자동화의 신뢰 경계도 확인해야 합니다. 예를 들어 일반적인 `decide`는 결정 절차의 결과를 커널 환원으로 확인할 수 있는 문제에 사용합니다. `native_decide`는 컴파일된 코드로 결정 절차를 실행하고 그 결과를 **새 공리로 추가**합니다. 따라서 컴파일러와 `@[implemented_by]`·`@[extern]` 대체 구현까지 신뢰 범위에 들어갑니다. Lean 4.37.1에서 `native_decide`를 그대로 쓰면 오류가 나며, `set_option trustEvalAsAxioms true in`으로 이 신뢰를 명시해야 합니다. 사용한 흔적은 `#print axioms`에 `이름._native.native_decide.ax_1` 형태로 남습니다. 이 동작은 버전에 따라 달라졌습니다. 4.28까지는 모든 사용이 `Lean.trustCompiler`라는 공통 공리로 표시되었고, 4.29부터 계산마다 별도 공리를 만듭니다. 오래된 자료를 읽을 때 유의하세요. [공리와 native_decide](https://lean-lang.org/doc/reference/4.37.1/Axioms/)
+
+## 다른 사람이나 AI가 쓴 증명을 받을 때
+
+`#print axioms`는 정직하게 작성한 코드에서 빠진 증명을 찾는 데 적합합니다. 그러나 Lean 파일은 검사 중에 메타프로그램을 실행할 수 있으므로, 악의적인 코드는 커널 검사를 건너뛴 선언을 환경에 넣을 수도 있습니다. 공식 문서는 검토하지 않은 AI 생성 증명도 이 위험군으로 분류합니다. 상황에 맞춰 검사 강도를 올립니다.
+
+| 상황 | 확인 방법 | 막아 주는 문제 |
+| --- | --- | --- |
+| 내가 작성 중인 증명 | 편집기 오류와 경고, `lake build` | 타입 오류, 남은 목표 |
+| 팀에서 병합할 정리 | `#print axioms`에 표준 공리 세 개만 있는지 확인 | 남은 `sorry`, 추가 공리, 네이티브 계산 |
+| 프로젝트 전체 재검사 | `lake check`, 여러 커널로 확인하려면 `lake check --paranoid` | 커널을 거치지 않은 선언, 한 커널의 구현 오류 |
+| 신뢰하지 않는 제출물 | 직접 쓴 문제 파일과 제출 파일을 `lake comparator --paranoid`로 비교 | 위 항목과 정리 문장 바꿔치기 |
+
+`lake comparator`는 `sorry`로 비워 둔 **문제 모듈**과 제출된 **풀이 모듈**을 비교합니다. 정리의 문장과 그 안에서 쓰인 정의가 같은지, 허용한 공리만 썼는지, 커널이 증명을 받아들이는지 확인합니다. 두 명령은 Lean 4.35부터 Lake에 포함되었습니다. 어떤 도구를 쓰더라도 문제 모듈의 명제가 원래 의도와 맞는지는 사람이 판단합니다. [Lean 증명 검증 안내](https://lean-lang.org/doc/reference/4.37.1/ValidatingProofs/)
 
 ## 직접 해보기
 
@@ -56,4 +69,4 @@ theorem nextCount_positive (n : Nat) : 0 < nextCount n :=
 
 </details>
 
-[Lean Language Reference](https://lean-lang.org/doc/reference/4.19.0/) · [Axioms and Computation](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/)
+[Lean Language Reference](https://lean-lang.org/doc/reference/4.37.1/) · [Axioms and Computation](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/)

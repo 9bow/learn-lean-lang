@@ -36,13 +36,14 @@ pnpm preview
 [Lean 설치 안내](https://lean-lang.org/install/)에 따라 Elan을 설치합니다. 예제는 `lean-toolchain`과 `lake-manifest.json`에 기록된 버전으로 검사합니다.
 
 ```bash
-elan toolchain install leanprover/lean4:v4.19.0
-lake exe cache get
+elan toolchain install leanprover/lean4:v4.37.1
+python3 scripts/examples.py
+lake exe cache get $(grep -h '^import Mathlib' public/examples/*.lean | cut -d' ' -f2 | sort -u)
 pnpm check:lean
 ```
 
 캐시를 사용할 수 없으면 필요한 모듈을 소스에서 빌드할 수 있습니다.
 
 ```bash
-lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert +Mathlib.Data.Set.Basic
+lake build $(grep -h '^import Mathlib' public/examples/*.lean | cut -d' ' -f2 | sort -u | sed 's/^/+/')
 ```

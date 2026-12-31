@@ -9,7 +9,7 @@ Lean 4는 함수형 프로그래밍 언어이자 대화형 증명 보조기입�
 
 ## 브라우저에서 실행하기
 
-[Lean Web Editor](https://live.lean-lang.org/)를 열고 편집기에 아래 코드를 붙여 넣습니다. 우측 InfoView가 보이지 않으면 편집기에서 마지막 줄에 커서를 놓고 InfoView를 엽니다. 웹 에디터에 제공되는 버전은 바뀔 수 있습니다. 이 사이트의 예제 검증 기준은 **Lean 4.19.0**이며, mathlib을 쓰는 예제는 같은 버전의 라이브러리를 사용합니다. 로컬에서 같은 버전을 쓰려면 다음 장을 따르세요.
+[Lean Web Editor](https://live.lean-lang.org/)를 열고 편집기에 아래 코드를 붙여 넣습니다. 우측 InfoView가 보이지 않으면 편집기에서 마지막 줄에 커서를 놓고 InfoView를 엽니다. 웹 에디터에 제공되는 버전은 바뀔 수 있습니다. 이 사이트의 예제 검증 기준은 **Lean 4.37.1**이며, mathlib을 쓰는 예제는 같은 버전의 라이브러리를 사용합니다. 로컬에서 같은 버전을 쓰려면 다음 장을 따르세요.
 
 ```lean title="first-proof.lean"
 example (a b : Nat) : a + b = b + a := by

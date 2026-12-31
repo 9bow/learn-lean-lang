@@ -25,8 +25,9 @@ jobs:
           use-github-cache: false
       - name: Prepare mathlib modules
         run: |
-          lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Finset.Insert Mathlib.Data.Set.Basic ||
-            lake build +Mathlib.Data.Real.Basic +Mathlib.Tactic.Ring +Mathlib.Tactic.Linarith +Mathlib.Data.Finset.Insert +Mathlib.Data.Set.Basic
+          python3 scripts/examples.py
+          modules=$(grep -h '^import Mathlib' public/examples/*.lean | cut -d' ' -f2 | sort -u)
+          lake exe cache get $modules || lake build $(printf '+%s ' $modules)
       - run: python3 scripts/examples.py --verify
   build:
     runs-on: ubuntu-latest

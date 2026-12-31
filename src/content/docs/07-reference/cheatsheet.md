@@ -61,4 +61,4 @@ VS Code Lean 확장에서는 역슬래시로 시작하는 입력 단축어 뒤�
 - **unknown identifier**. 가져온 모듈, 이름 공간, 고정한 mathlib 버전을 확인합니다.
 - **종료성 검사 실패**. 재귀 호출이 인자의 직접 하위 구조인지 확인하거나 감소하는 측도를 명시합니다.
 
-[Lean Language Reference](https://lean-lang.org/doc/reference/4.19.0/)
+[Lean Language Reference](https://lean-lang.org/doc/reference/4.37.1/)

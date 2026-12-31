@@ -44,7 +44,7 @@ end Units
 기준값을 `reference`, 관측값을 `measured₁`과 `measured₂`라 둡니다. 두 관측값 모두 기준값으로부터 최대 `ε`만큼 벗어났다면, 산술 평균도 동일한 범위 안에 있다는 정리를 작성합니다.
 
 ```lean title="measurement-error.lean"
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
 theorem meanWithinTolerance (reference measured₁ measured₂ ε : ℝ)

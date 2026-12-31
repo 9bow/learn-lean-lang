@@ -37,7 +37,7 @@ example : (duplicate "sample").length = 2 := duplicate_length "sample"
 다음 명령은 새 디렉터리를 만듭니다. 기존 프로젝트 밖의 작업 폴더에서 실행하세요. `lib`는 라이브러리 프로젝트 템플릿입니다.
 
 ```bash
-lake +leanprover/lean4:v4.19.0 new SampleCheck lib
+lake +leanprover/lean4:v4.37.1 new SampleCheck lib
 cd SampleCheck
 lake build
 ```
@@ -62,4 +62,4 @@ lake env lean SampleCheck.lean
 
 다른 사람이 같은 결과를 재현해야 한다면 프로젝트 파일과 manifest를 버전 관리에 포함합니다. 의도적으로 의존성을 올릴 때는 Lean과 mathlib의 호환 버전을 함께 확인하고, 변경 후 전체 파일을 다시 빌드하고 검사합니다. [이 사이트의 실습 환경](../../01-start/setup/)도 같은 방식을 사용합니다.
 
-[실습 파일](../../examples/namespace-and-section.lean) · [Lean 모듈](https://lean-lang.org/doc/reference/4.19.0/Source-Files-and-Modules/) · [Lake](https://lean-lang.org/doc/reference/4.19.0/Build-Tools-and-Distribution/)
+[실습 파일](../../examples/namespace-and-section.lean) · [Lean 모듈](https://lean-lang.org/doc/reference/4.37.1/Source-Files-and-Modules/) · [Lake](https://lean-lang.org/doc/reference/4.37.1/Build-Tools-and-Distribution/)

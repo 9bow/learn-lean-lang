@@ -14,7 +14,7 @@ sidebar:
 | Lean 언어로 프로그램 작성 | [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/) |
 | mathlib으로 수학 실습 | [Mathematics in Lean](https://avigad.github.io/mathematics_in_lean/), [Mathlib](https://mathlib.org/) |
 | 정의와 보조 정리 검색 | [mathlib API 문서](https://leanprover-community.github.io/mathlib4_docs/), [Loogle](https://loogle.lean-lang.org/) |
-| 정확한 문법과 동작 확인 | [Lean Language Reference 4.19.0](https://lean-lang.org/doc/reference/4.19.0/), [Lean 4 소스](https://github.com/leanprover/lean4/tree/v4.19.0) |
+| 정확한 문법과 동작 확인 | [Lean Language Reference 4.37.1](https://lean-lang.org/doc/reference/4.37.1/), [Lean 4 소스](https://github.com/leanprover/lean4/tree/v4.37.1) |
 | 문제를 풀며 증명 연습 | [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/nng4) |
 | 물리 모델이나 프로그램 검증 사례 | [Physlib](https://github.com/leanprover-community/physlib), [Cedar 명세](https://github.com/cedar-policy/cedar-spec) |
 

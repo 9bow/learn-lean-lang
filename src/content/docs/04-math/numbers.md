@@ -36,7 +36,7 @@ example (a b : Nat) : ((a + b : Nat) : Int) = (a : Int) + (b : Int) := by
 `[CommSemiring R]`은 가환 반환(commutative semiring)의 연산과 법칙을 사용할 수 있게 합니다. 아래 식에는 뺄셈이나 나눗셈이 없으므로 실수나 환 전체를 가정할 필요가 없습니다. 자연수에서도 같은 정리를 적용할 수 있습니다.
 
 ```lean title="general-algebra.lean"
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
 theorem squareExpansion {R : Type} [CommSemiring R] (x y : R) :
@@ -65,4 +65,4 @@ example (x y : ℝ) :
 
 </details>
 
-[Mathematics in Lean · Basics](https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html) · [Lean의 형 변환](https://lean-lang.org/doc/reference/4.19.0/Coercions/)
+[Mathematics in Lean · Basics](https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html) · [Lean의 형 변환](https://lean-lang.org/doc/reference/4.37.1/Coercions/)

@@ -10,7 +10,7 @@ sidebar:
 mathlib은 Lean 커뮤니티가 관리하는 수학 라이브러리입니다. 대수학, 해석학, 위상수학 등 여러 분야의 정의와 정리를 공유합니다. 예컨대 `ℝ`과 실수의 순서에 관한 보조 정리를 프로젝트마다 새로 만들 필요 없이 가져와 사용할 수 있습니다. [로컬 실습](../../01-start/setup/)에서 라이브러리를 먼저 준비하세요.
 
 ```lean title="mathlib-search.lean"
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 #check add_nonneg
 #check mul_nonneg

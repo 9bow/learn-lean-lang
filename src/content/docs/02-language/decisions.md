@@ -70,4 +70,4 @@ end InputExample
 
 `fits limit n = false ↔ limit < n`을 증명하세요. 앞 예제의 조건을 양쪽 모두 뒤집은 뒤, 자연수에서 `¬ n ≤ limit`를 엄격 부등식으로 바꾸는 정리를 찾아보세요.
 
-[함수형 프로그래밍 교재](https://lean-lang.org/functional_programming_in_lean/) · [Lean 전술 참조](https://lean-lang.org/doc/reference/4.19.0/Tactic-Proofs/Tactic-Reference/)
+[함수형 프로그래밍 교재](https://lean-lang.org/functional_programming_in_lean/) · [Lean 전술 참조](https://lean-lang.org/doc/reference/4.37.1/Tactic-Proofs/Tactic-Reference/)

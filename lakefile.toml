@@ -3,4 +3,4 @@ name = "learn_lean_lang"
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.19.0"
+rev = "v4.37.1"

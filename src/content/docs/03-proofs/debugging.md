@@ -59,4 +59,4 @@ theorem lengthAfterBoth (xs ys : List Nat) (h : xs.length = ys.length) :
 
 `remaining_eq`에서 `List.append_nil`을 빼면 어떤 식이 남을지 예상한 후 편집기에서 확인하세요. `simp only` 대신 `unfold remaining`을 쓰고 나머지를 `rw`로 닫는 풀이도 만들어 보세요.
 
-[Lean 4.19.0 전술 참조](https://lean-lang.org/doc/reference/4.19.0/Tactic-Proofs/Tactic-Reference/)
+[Lean 4.37.1 전술 참조](https://lean-lang.org/doc/reference/4.37.1/Tactic-Proofs/Tactic-Reference/)

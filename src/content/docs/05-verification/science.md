@@ -10,7 +10,7 @@ sidebar:
 1차원에서 초기 속도를 `v₀`, 일정한 가속도를 `a`, 경과 시간을 `t`라고 둡니다. 아래 모델은 속도를 `v₀ + a*t`, 변위를 `v₀*t + a*t^2/2`로 정의합니다. 단위를 맞춰 얻은 실수 값을 입력으로 사용한다고 가정합니다. 핵심 실습은 시간을 포함하는 두 정의에서 시간을 제거해 `v^2 - v₀^2 = 2*a*Δx`를 얻는 것입니다.
 
 ```lean title="constant-acceleration.lean"
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
 namespace Motion
